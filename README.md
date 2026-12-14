@@ -99,7 +99,7 @@ vantage-house/
 2. **对方有稳定代理**，直接用 Pages 链接。
 3. **一定要国内直连的链接**，只能换托管：腾讯云 EdgeOne Pages、云开发静态托管这类国内服务，默认域名一般可以访问，但需要实名认证；用阿里云 OSS / 腾讯云 COS 的默认域名访问 HTML 会被强制下载，必须绑已备案的自定义域名才能当网页看。
 
-> 注意：`vantage-house-offline.html` 是构建产物。改了 `index.html` / `css` / `js` 之后要重新生成，别直接改它。
+> 注意：`vantage-house-offline.html` 是构建产物。改了 `index.html` / `css` / `js` 之后跑一句 `node tools/bundle.mjs .` 重新生成，不要直接改它。
 
 ---
 
