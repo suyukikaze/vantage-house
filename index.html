@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景澜台 VANTAGE HOUSE — 在城市之上</title>
+<meta name="description" content="景澜台，旧城南侧高地上的住宅。二十四层，四百一十二户。现房在售。">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="grain" width="480" height="270" aria-hidden="true"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<div id="scan" aria-hidden="true"></div>
+<div id="whisper" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+      <path d="M6 26V9l8-5 8 5v17z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M11 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M6 13h16M6 18h16" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+    </svg>
+    <span class="brand-t"><b>VANTAGE HOUSE</b><small>景澜台</small></span>
+  </a>
+
+  <nav class="navlinks" aria-label="主导航">
+    <a href="#unit" data-swap=".13:nav.unit" data-t="nav.unit">户型</a>
+    <a href="#amenity" data-swap=".26:nav.amenity" data-t="nav.amenity">配套</a>
+    <a href="#floors" data-swap=".46:nav.floors" data-t="nav.floors">楼层</a>
+    <a href="#rent" data-swap=".55:nav.rent" data-t="nav.rent">租金</a>
+  </nav>
+
+  <div class="navright">
+    <button id="lang" class="chipbtn" aria-label="Switch to English">EN</button>
+    <button id="sound" class="chipbtn" data-t="sound.off">♪ 打开声音</button>
+    <a href="#tour" class="btn sm" data-swap=".74:nav.cta" data-t="nav.cta">预约参观</a>
+  </div>
+</header>
+
+<!-- ============ FLOOR RAIL ============ -->
+<aside class="rail" id="rail" aria-label="楼层导览">
+  <div class="rail-list" id="railList"></div>
+  <div class="rail-meta">
+    <b id="railFloor">R</b>
+    <i id="railDepth">+58.0 m</i>
+  </div>
+</aside>
+
+<main>
+
+<!-- ============ R · HERO ============ -->
+<section id="top" class="hero" data-b="#F7F2EA" data-f="#1A1815" data-a="#B4633A" data-d="0" data-floor="R" data-depth="58">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="pill"><b data-t="hero.badge">现房</b><span data-t="hero.pill">2026 年秋 · 仅余三套</span></p>
+      <h1 data-th="hero.h1">在城市之上，<br><em>安静地住着。</em></h1>
+      <p class="lead" data-t="hero.lead">景澜台在旧城南侧的高地上。二十四层，四百一十二户，步行十一分钟到地铁。我们不做广告——我们只是把门开着。</p>
+      <div class="ctas">
+        <a href="#tour" class="btn" data-t="hero.cta1">预约参观 →</a>
+        <a href="#unit" class="btn ghost" data-t="hero.cta2">看户型</a>
+      </div>
+      <p class="tiny"><span data-t="hero.tiny1">工作日 10:00–18:00，无需预约，</span><button id="heroSound" class="link" data-t="hero.tiny2">楼下会有人接你</button><span data-t="hero.tiny3">。</span></p>
+    </div>
+
+    <div class="hero-fig">
+      <svg id="elev" viewBox="0 0 320 660" role="img" aria-label="建筑南立面，夜间亮灯的窗户"></svg>
+      <div class="figmeta">
+        <span data-t="hero.facade">南立面 · 夜间</span>
+        <span><b id="litcount">96</b> <span data-t="hero.lit">窗亮着</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-foot">
+    <div class="hf">
+      <div><b>24</b><span data-t="hero.f1">层</span></div>
+      <div><b>412</b><span data-t="hero.f2">户</span></div>
+      <div><b>2016</b><span data-t="hero.f3">年竣工</span></div>
+      <div><b>11′</b><span data-t="hero.f4">到地铁</span></div>
+    </div>
+    <div class="scrollhint"><span data-t="hero.scroll">向下</span><i></i></div>
+  </div>
+</section>
+
+<!-- ============ 14F · 户型 ============ -->
+<section id="unit" class="sec" data-b="#F4EEE4" data-f="#1A1815" data-a="#AF6038" data-d=".04" data-floor="14F" data-depth="42">
+  <div class="wrap">
+    <p class="kick" data-t="unit.kick">户型</p>
+    <h2 data-th="unit.h2">我们只做三件事。<br>采光、隔音、不打扰。</h2>
+    <p class="lead" data-t="unit.lead">每一户都朝南。墙体四十厘米。你听不见邻居，邻居也听不见你。</p>
+    <div class="grid3">
+      <article class="card">
+        <span class="num">01</span>
+        <h3 data-t="unit.c1t">采光</h3>
+        <p data-t="unit.c1p">南向落地窗，冬至日满窗日照五小时四十分。窗帘轨道已预留。</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3 data-t="unit.c2t">隔音</h3>
+        <p data-t="unit.c2p">四十厘米剪力墙，双层中空玻璃。关上窗，楼下听不见你。</p>
+      </article>
+      <article class="card twitch">
+        <span class="num">03</span>
+        <h3 data-t="unit.c3t">门禁</h3>
+        <p data-t="unit.c3p">三道门：大堂、电梯、入户。第三道门只有你能开。</p>
+      </article>
+    </div>
+    <dl class="specs">
+      <div><dt data-t="unit.s1">层高</dt><dd>3.1 m</dd></div>
+      <div><dt data-t="unit.s2">得房率</dt><dd>78%</dd></div>
+      <div><dt data-t="unit.s3">车位比</dt><dd>1 : 1.4</dd></div>
+      <div><dt data-t="unit.s4">物业费</dt><dd>¥12.8 / ㎡</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 12F · 配套 ============ -->
+<section id="amenity" class="sec alt" data-b="#EDE5D8" data-f="#1A1815" data-a="#A85B34" data-d=".10" data-floor="12F" data-depth="36">
+  <div class="wrap">
+    <p class="kick" data-t="amenity.kick">公共空间</p>
+    <h2 data-th="amenity.h2">你要用的，<br>都在楼下。</h2>
+    <p class="lead" data-t="amenity.lead">泳池、健身房、影音室、共享厨房。全年 6:00–23:00，不需要预约。</p>
+    <div class="grid4">
+      <article class="card amen">
+        <div class="ph" data-art="pool"></div>
+        <h3 data-t="amenity.a1t">恒温泳池</h3>
+        <p data-t="amenity.a1p">25 米，水深 1.2 米，水温 28°C。每天换水。</p>
+      </article>
+      <article class="card amen">
+        <div class="ph" data-art="gym"></div>
+        <h3 data-t="amenity.a2t">健身房</h3>
+        <p data-t="amenity.a2p">6:00–23:00。器械齐全，监控覆盖，只为安全。</p>
+      </article>
+      <article class="card amen">
+        <div class="ph" data-art="cine"></div>
+        <h3 data-t="amenity.a3t">影音室</h3>
+        <p data-t="amenity.a3p">十二座。每周三放映，片单由值班员决定。</p>
+      </article>
+      <article class="card amen">
+        <div class="ph" data-art="kitchen"></div>
+        <h3 data-t="amenity.a4t">共享厨房</h3>
+        <p data-t="amenity.a4p">灶台、烤箱、一张长桌。邻居们会来。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10F · 安防（第一处不对劲） ============ -->
+<section id="security" class="sec" data-b="#E2DACD" data-f="#1B1815" data-a="#96532F" data-d=".15" data-floor="10F" data-depth="30">
+  <div class="wrap">
+    <p class="kick" data-t="security.kick">安防</p>
+    <h2 data-th="security.h2">每一个角落，<br>都有人看着。</h2>
+    <p class="lead" data-t="security.lead">大堂、电梯、车库、地下走廊。二十四小时录像，保存三十天。</p>
+
+    <figure class="cam">
+      <div class="cam-stage" id="camStage"></div>
+      <div class="cam-smudge" id="camSmudge" aria-hidden="true"></div>
+      <div class="cam-hud">
+        <div class="cam-top">
+          <span class="rec">REC</span>
+          <span id="camlabel" data-t="security.label">B1 · 地下走廊</span>
+          <span id="camtime">--:--:--</span>
+        </div>
+        <div class="cam-bot">
+          <span class="motion" id="motion" data-t="security.motion">移动侦测</span>
+          <span>VH SECURITY · CH 04</span>
+        </div>
+      </div>
+      <div class="cam-static" id="camStatic"></div>
+    </figure>
+    <figcaption class="cap"><span id="camcap" data-t="security.cap">示例画面 · 非本楼</span></figcaption>
+
+    <p class="aside" data-t="security.aside">我们不称之为监控。我们称之为照看。</p>
+  </div>
+</section>
+
+<!-- ============ 08F · 一天 ============ -->
+<section id="day" class="sec alt" data-b="#D8CFC1" data-f="#1B1815" data-a="#8B4A2A" data-d=".21" data-floor="08F" data-depth="24">
+  <div class="wrap split">
+    <div>
+      <p class="kick" data-t="day.kick">一天的动线</p>
+      <h2 data-th="day.h2">你的一天，<br>从电梯开始。</h2>
+      <p class="lead" data-t="day.lead">早上七点十分，电梯已经在等你了。它比你更早知道你什么时候出门。</p>
+      <ol class="timeline">
+        <li><b>06:40</b><span data-t="day.t1">电梯自动回到一层。没有人叫它。</span></li>
+        <li><b>07:10</b><span data-t="day.t2">你下楼。电梯门是开着的。</span></li>
+        <li><b>08:20</b><span data-t="day.t3">大堂值班员向你问好。他昨天也向你问好。</span></li>
+        <li><b>19:40</b><span data-t="day.t4">你回来。走廊的灯已经亮了。</span></li>
+        <li class="late"><b>23:00</b><span data-t="day.t5">电梯上行。没有人按。</span></li>
+        <li class="late"><b>03:14</b><span data-t="day.t6">电梯停在四层。这栋楼没有四层。</span></li>
+      </ol>
+    </div>
+    <div class="appcard">
+      <h4 data-t="day.week">本周</h4>
+      <div class="bar" style="--w:92%"><i data-t="day.b1">电梯运行</i><b>1,284</b></div>
+      <div class="bar" style="--w:8%"><i data-t="day.b2">无人乘坐</i><b>96</b></div>
+      <div class="bar" style="--w:64%"><i data-t="day.b3">你在楼内</i><b>41 小时</b></div>
+      <div class="bar red" style="--w:100%"><i data-t="day.b4">有人按了你的楼层</i><b>7</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06F · 住户 ============ -->
+<section id="residents" class="sec" data-b="#C9BFB0" data-f="#1C1916" data-a="#7E4023" data-d=".28" data-floor="06F" data-depth="18">
+  <div class="wrap">
+    <p class="kick" data-t="res.kick">住户</p>
+    <h2 data-t="res.h2">听听住在这里的人。</h2>
+    <p class="lead" data-t="res.lead">我们不收中介费，因为没有人想搬走。</p>
+    <div class="grid3">
+      <article class="card quote">
+        <p data-t="res.q1">“物业很好。我出差两周回来，家里是干净的。”</p>
+        <footer class="who">
+          <span class="av" style="--c:#8C6A55">张</span>
+          <span><b data-t="res.n1">张女士</b><small data-t="res.m1">12F · 2019 年入住</small></span>
+        </footer>
+      </article>
+      <article class="card quote">
+        <p data-t="res.q2">“隔音真的没话说。我在家练鼓，邻居从来没投诉过。他们也从来没说过话。”</p>
+        <footer class="who">
+          <span class="av" style="--c:#5E6E64">陈</span>
+          <span><b data-t="res.n2">陈先生</b><small data-t="res.m2">08F · 2021 年入住</small></span>
+        </footer>
+      </article>
+      <article class="card quote twitch">
+        <p data-t="res.q3">“我在这里住了五年。我从来没有下过楼。”</p>
+        <footer class="who">
+          <span class="av empty" aria-hidden="true"></span>
+          <span><b data-t="res.n3">一位住户</b><small data-t="res.m3">楼层不详</small></span>
+        </footer>
+        <p class="fine" data-t="res.fine">评价由物业代填</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03F · 数字 ============ -->
+<section id="numbers" class="sec alt" data-b="#B8AE9F" data-f="#1C1916" data-a="#6F3A20" data-d=".35" data-floor="03F" data-depth="9">
+  <div class="wrap">
+    <p class="kick" data-t="num.kick">景澜台</p>
+    <h2 data-t="num.h2">几组数字。</h2>
+    <div class="stats">
+      <div class="stat"><b data-count="412">0</b><span data-t="num.s1">户</span><small data-t="num.s1m">目前居住</small></div>
+      <div class="stat"><b data-count="24">0</b><span data-t="num.s2">层</span><small data-t="num.s2m">地上，另有地下三层</small></div>
+      <div class="stat"><b data-count="3">0</b><span data-t="num.s3">部电梯</span><small data-t="num.s3m">载重 1050 kg</small></div>
+      <div class="stat zero"><b>0</b><span data-t="num.s4">次退租</span><small data-t="num.s4m">自 2016 年起</small></div>
+    </div>
+    <div class="liverow">
+      <span><i data-t="num.l1">现在</i><b id="clock">--:--:--</b></span>
+      <span><i data-t="num.l2">你在本楼</i><b id="dwell">00:00</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01F · 楼层 ============ -->
+<section id="floors" class="sec" data-b="#A79D8E" data-f="#1B1815" data-a="#63331D" data-d=".43" data-floor="01F" data-depth="0">
+  <div class="wrap">
+    <p class="kick" data-t="fl.kick">楼层导览</p>
+    <h2 data-t="fl.h2">选一层看看。</h2>
+    <p class="lead" data-t="fl.lead">点一层，看看它现在用来做什么。</p>
+    <div class="plan-grid">
+      <div class="plan-wrap">
+        <svg id="plan" viewBox="0 0 360 760" role="img" aria-label="建筑剖面与楼层"></svg>
+      </div>
+      <ul class="floors" id="floorList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B1 · 租金 ============ -->
+<section id="rent" class="sec alt" data-b="#8C8375" data-f="#17140F" data-a="#54291A" data-d=".52" data-floor="B1" data-depth="-4">
+  <div class="wrap">
+    <p class="kick" data-t="rent.kick">租金</p>
+    <h2 data-th="rent.h2">三种租约<span class="aside-in" id="rentAside" data-t="rent.aside">。</span></h2>
+    <div class="grid3 prices">
+      <article class="card price">
+        <b data-t="rent.p1">标准租约</b>
+        <div class="amt">¥6,800<small data-t="rent.mo">/ 月</small></div>
+        <p data-t="rent.p1d">一年起，押二付一。</p>
+        <ul>
+          <li data-t="rent.p1l1">含家具家电</li>
+          <li data-t="rent.p1l2">可退租</li>
+          <li data-t="rent.p1l3">快递代收</li>
+        </ul>
+        <a class="btn ghost full" href="#tour" data-t="rent.p1c">预约看房</a>
+      </article>
+      <article class="card price featured">
+        <b data-t="rent.p2">长租</b>
+        <div class="amt">¥5,900<small data-t="rent.mo">/ 月</small></div>
+        <p data-t="rent.p2d">三年起，押一付三。</p>
+        <ul>
+          <li data-t="rent.p2l1">含物业与车位</li>
+          <li data-t="rent.p2l2">可退租</li>
+          <li data-t="rent.p2l3">优先看房</li>
+        </ul>
+        <a class="btn full" href="#tour" data-t="rent.p2c">预约看房</a>
+      </article>
+      <article class="card price forever twitch">
+        <b data-t="rent.p3">长期</b>
+        <div class="amt serif" data-t="rent.p3amt">面议</div>
+        <p data-t="rent.p3d">无需签约。</p>
+        <ul>
+          <li class="no" data-t="rent.p3l1">不可退租</li>
+          <li class="no" data-t="rent.p3l2">不可换房</li>
+          <li class="no" data-t="rent.p3l3">我们会一直给你留一间</li>
+        </ul>
+        <a class="btn full dark" href="#tour" id="foreverBtn" data-t="rent.p3c">我住下来</a>
+      </article>
+    </div>
+    <p class="tiny"><span data-t="rent.note1">* 退租需提前三十天书面申请。</span><b data-t="rent.note2">申请窗口已关闭。</b></p>
+  </div>
+</section>
+
+<!-- ============ B2 · 前台 ============ -->
+<section id="desk" class="sec" data-b="#5C564E" data-f="#E4DCD0" data-a="#7B2E1C" data-d=".60" data-floor="B2" data-depth="-8">
+  <div class="wrap">
+    <p class="kick" data-t="desk.kick">前台</p>
+    <h2 data-t="desk.h2">认识一下值班的人。</h2>
+    <p class="lead" data-t="desk.lead">王建国。他在这里工作了很久。他不记得是哪一年开始的。</p>
+    <div class="grid4 team">
+      <figure class="member"><div class="face"><i></i></div><figcaption><b>王建国</b><small data-t="desk.r1">白班 06:00–14:00</small></figcaption></figure>
+      <figure class="member"><div class="face"><i></i></div><figcaption><b>王建国</b><small data-t="desk.r2">夜班 14:00–06:00</small></figcaption></figure>
+      <figure class="member"><div class="face"><i></i></div><figcaption><b>王建国</b><small data-t="desk.r3">全年无休</small></figcaption></figure>
+      <figure class="member twitch"><div class="face empty"><i></i></div><figcaption><b>王建国</b><small data-t="desk.r4">就在门外</small></figcaption></figure>
+    </div>
+    <p class="aside" data-t="desk.aside">值班表由他本人安排。</p>
+  </div>
+</section>
+
+<!-- ============ B3 · 问答 ============ -->
+<section id="faq" class="sec alt" data-b="#2E2A27" data-f="#D6CCBF" data-a="#8E2214" data-d=".68" data-floor="B3" data-depth="-12">
+  <div class="wrap">
+    <p class="kick" data-t="faq.kick">常见问题</p>
+    <h2 data-t="faq.h2">常见问题。</h2>
+    <div class="faq">
+      <details><summary data-t="faq.q1">电梯为什么会在夜里上到四层？</summary><p class="jit" data-t="faq.a1">因为四层有一个按钮。</p></details>
+      <details><summary data-t="faq.q2">我可以养宠物吗？</summary><p class="jit" data-t="faq.a2">可以。它们比你更早适应这里。</p></details>
+      <details><summary data-t="faq.q3">走廊的灯为什么总是只开一半？</summary><p class="jit" data-t="faq.a3">为了让你看见该看见的那一半。</p></details>
+      <details><summary data-t="faq.q4">门禁卡丢了怎么办？</summary><p class="jit" data-t="faq.a4">不用补。它记得你。</p></details>
+      <details><summary data-t="faq.q5">怎么退租？</summary><p class="jit" data-t="faq.a5">你不用退。你只是不再出来。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B3 · 预约 ============ -->
+<section id="tour" class="sec tour" data-b="#1C1917" data-f="#CFC4B7" data-a="#8A1B0E" data-d=".75" data-floor="B3" data-depth="-12">
+  <div class="wrap">
+    <p class="kick" data-t="tour.kick">预约</p>
+    <h2 data-th="tour.h2">来看看。<br>我们会在楼下等你。</h2>
+    <form id="form" autocomplete="off">
+      <label><span data-t="tour.name">姓名</span><input value="我们已经知道了" data-tv="tour.known" readonly></label>
+      <label><span data-t="tour.phone">电话</span><input value="我们已经知道了" data-tv="tour.known" readonly></label>
+      <label><span data-t="tour.time">到访时间</span>
+        <select id="when">
+          <option data-t="tour.o1">今晚</option>
+          <option data-t="tour.o2">现在</option>
+          <option data-t="tour.o3">我已经在这里了</option>
+        </select>
+      </label>
+      <button class="btn" type="submit" data-t="tour.submit">我到了</button>
+      <p class="formmsg" id="formmsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ LIFT ============ -->
+<section id="lift" class="lift" data-b="#0B0A0A" data-f="#CFC4B7" data-a="#9C1A0C" data-d=".84" data-floor="01F" data-depth="0">
+  <div class="lift-stick">
+    <div class="car">
+      <div class="lcd">
+        <span id="liftFloor">01</span>
+        <i id="liftArrow">▼</i>
+      </div>
+      <div class="doors" id="liftDoors">
+        <div class="panel-l"></div>
+        <div class="panel-r"></div>
+        <div class="seam"></div>
+        <div class="glow" id="doorGlow"></div>
+      </div>
+      <div class="buttons" id="liftButtons"></div>
+    </div>
+    <div class="liftlog" id="liftlog"></div>
+  </div>
+</section>
+
+<!-- ============ DEEP ============ -->
+<section id="deep" class="deep" data-b="#050505" data-f="#A79C90" data-a="#B0180A" data-d=".95" data-floor="B4" data-depth="-16">
+  <div class="deep-stick">
+    <div class="deep-stage" id="deepStage"></div>
+    <div class="deep-text" id="deepText">
+      <p data-t="deep.1">你到了。</p>
+      <p data-t="deep.2">这里没有户型图。</p>
+      <p data-t="deep.3">但有人一直住在这里。</p>
+      <p data-t="deep.4">他没有退租。</p>
+      <p class="red" data-t="deep.5">他一直给你留着灯。</p>
+    </div>
+    <div class="inside" id="inside" data-t="deep.inside">你到家了。</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-b="#050505" data-f="#A79C90" data-a="#B0180A" data-d="1">
+  <div class="wrap">
+    <p data-t="foot.copy">© 2026 景澜台置业有限公司。以上公司、人物与事件均为虚构。</p>
+    <p class="fine" data-t="foot.disclaimer">本页所有图片与影像为示意，不代表实际房屋。</p>
+    <a href="#top" class="btn ghost sm" id="backTop" data-t="foot.top">↑ 回到地面</a>
+  </div>
+</footer>
+
+<div id="scare" aria-hidden="true"><div class="scareface" id="scareface"></div></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
